@@ -1,0 +1,5 @@
+[
+  {"t": 0.10, "type": "click", "key": "mute-btn"},
+  {"t": 0.40, "type": "click", "key": "mute-btn"},
+  {"t": 0.65, "type": "drag", "x": 140, "y": 84, "dx": 140, "dy": 0, "dur": 0.20}
+]

@@ -1,0 +1,23 @@
+[package]
+name = "monvol"
+version = "0.1.0"
+edition = "2024"
+description = "Native macOS Liquid Glass volume overlay for external DisplayPort/HDMI monitors via DDC/CI, built with Rune."
+
+[features]
+default = []
+# Enable Rune's headless CLI (`--snap`, `--tree`, `--script`, `--strip`) for visual verification.
+tooling = ["rune/tooling", "rune/png", "rune/text-full"]
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "d1228b97d18933e75976ef938f539807dfa666eb", default-features = false, features = [
+    "accessibility",
+    "desktop-shell",
+    "direct-metal",
+    "text-system",
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
